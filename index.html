@@ -1,415 +1,23 @@
- <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="tr">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ECD Seramik | 60x120 Porselen Seramik, Su Tesisatı & Hırdavat</title>
-  <style>
-    :root {
-      --primary: #f27a1a;
-      --primary-dark: #d9660b;
-      --dark: #222222;
-      --gray: #666666;
-      --light-bg: #f5f5f5;
-      --white: #ffffff;
-      --border: #e6e6e6;
-      --whatsapp: #25d366;
-      --danger: #e53935;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
-    }
-
-    body {
-      background-color: var(--light-bg);
-      color: var(--dark);
-      line-height: 1.5;
-    }
-
-    /* Üst İletişim Barı */
-    .top-bar {
-      background: #1a1a1a;
-      color: #fff;
-      font-size: 13px;
-      padding: 8px 16px;
-    }
-    .top-bar-inner {
-      max-width: 1200px;
-      margin: 0 auto;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-    }
-    .contact-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-    }
-    .contact-links a {
-      color: #fff;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-    }
-    .contact-links a.wa-link {
-      color: #5ef295;
-      font-weight: 600;
-    }
-
-    /* Header */
-    header {
-      background: var(--white);
-      border-bottom: 1px solid var(--border);
-      position: sticky;
-      top: 0;
-      z-index: 100;
-    }
-    .header-inner {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 14px 16px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-    }
-    .logo {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      text-decoration: none;
-      color: var(--dark);
-    }
-    .logo-badge {
-      background: var(--primary);
-      color: #fff;
-      font-weight: 800;
-      font-size: 18px;
-      padding: 8px 12px;
-      border-radius: 8px;
-      letter-spacing: 0.5px;
-    }
-    .logo-text h1 {
-      font-size: 20px;
-      line-height: 1.1;
-    }
-    .logo-text span {
-      font-size: 12px;
-      color: var(--gray);
-    }
-
-    /* Arama Çubuğu */
-    .search-box {
-      flex: 1;
-      min-width: 240px;
-      max-width: 500px;
-      position: relative;
-    }
-    .search-box input {
-      width: 100%;
-      padding: 11px 16px;
-      border: 2px solid var(--primary);
-      border-radius: 8px;
-      font-size: 14px;
-      outline: none;
-    }
-
-    /* Sağ Butonlar */
-    .header-actions {
-      display: flex;
-      gap: 10px;
-      align-items: center;
-    }
-    .btn {
-      border: none;
-      padding: 10px 16px;
-      border-radius: 8px;
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: 0.2s;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .btn-primary {
-      background: var(--primary);
-      color: #fff;
-    }
-    .btn-primary:hover { background: var(--primary-dark); }
-    .btn-outline {
-      background: #fff;
-      color: var(--dark);
-      border: 1px solid var(--border);
-    }
-    .btn-outline:hover { background: #f0f0f0; }
-    .btn-wa {
-      background: var(--whatsapp);
-      color: #fff;
-      width: 100%;
-      justify-content: center;
-      font-size: 15px;
-      padding: 12px;
-    }
-    .cart-count {
-      background: #fff;
-      color: var(--primary);
-      border-radius: 99px;
-      padding: 1px 7px;
-      font-size: 12px;
-      font-weight: 800;
-    }
-
-    /* Kategoriler */
-    .categories-bar {
-      background: var(--white);
-      border-bottom: 1px solid var(--border);
-      padding: 10px 16px;
-    }
-    .categories-inner {
-      max-width: 1200px;
-      margin: 0 auto;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-    .cat-btn {
-      padding: 8px 16px;
-      border: 1px solid var(--border);
-      background: #fff;
-      border-radius: 20px;
-      cursor: pointer;
-      font-size: 14px;
-      font-weight: 500;
-      color: var(--dark);
-    }
-    .cat-btn.active {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
-    }
-
-    /* Banner */
-    .hero {
-      max-width: 1200px;
-      margin: 20px auto 0;
-      padding: 0 16px;
-    }
-    .hero-box {
-      background: linear-gradient(135deg, #222 0%, #3d3d3d 100%);
-      color: #fff;
-      padding: 24px;
-      border-radius: 12px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-    }
-    .hero-box h2 { font-size: 22px; margin-bottom: 6px; }
-    .hero-box p { font-size: 14px; color: #ddd; }
-    .hero-badge {
-      background: var(--primary);
-      padding: 10px 16px;
-      border-radius: 8px;
-      font-weight: 700;
-      font-size: 15px;
-    }
-
-    /* Ürün Grid */
-    main {
-      max-width: 1200px;
-      margin: 20px auto 40px;
-      padding: 0 16px;
-    }
-    .products-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-      gap: 18px;
-    }
-    .product-card {
-      background: var(--white);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      transition: transform 0.15s, box-shadow 0.15s;
-    }
-    .product-card:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 6px 18px rgba(0,0,0,0.08);
-    }
-    .product-img {
-      width: 100%;
-      height: 190px;
-      object-fit: cover;
-      background: #eee;
-    }
-    .product-body {
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      flex: 1;
-    }
-    .product-cat {
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--primary);
-      text-transform: uppercase;
-      margin-bottom: 4px;
-    }
-    .product-title {
-      font-size: 15px;
-      font-weight: 600;
-      margin-bottom: 8px;
-      color: var(--dark);
-    }
-    .product-price {
-      font-size: 19px;
-      font-weight: 800;
-      color: var(--primary);
-      margin-top: auto;
-      margin-bottom: 10px;
-    }
-    .product-price span {
-      font-size: 13px;
-      font-weight: 500;
-      color: var(--gray);
-    }
-
-    /* Modallar (Sepet & Ürün Ekleme) */
-    .modal-overlay {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(0,0,0,0.55);
-      z-index: 200;
-      justify-content: center;
-      align-items: center;
-      padding: 16px;
-    }
-    .modal-overlay.open { display: flex; }
-    .modal {
-      background: #fff;
-      width: 100%;
-      max-width: 520px;
-      max-height: 90vh;
-      border-radius: 12px;
-      overflow-y: auto;
-      padding: 20px;
-      position: relative;
-    }
-    .modal-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 12px;
-      margin-bottom: 16px;
-    }
-    .close-btn {
-      background: none;
-      border: none;
-      font-size: 24px;
-      cursor: pointer;
-      color: var(--gray);
-    }
-
-    /* Sepet İçeriği */
-    .cart-item {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      border-bottom: 1px solid var(--border);
-      padding: 10px 0;
-    }
-    .cart-item img {
-      width: 60px;
-      height: 60px;
-      object-fit: cover;
-      border-radius: 6px;
-    }
-    .cart-item-info { flex: 1; }
-    .cart-item-title { font-size: 14px; font-weight: 600; }
-    .cart-item-price { font-size: 13px; color: var(--primary); font-weight: 700; }
-    .qty-controls {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .qty-btn {
-      width: 28px;
-      height: 28px;
-      border: 1px solid var(--border);
-      background: #f9f9f9;
-      border-radius: 6px;
-      cursor: pointer;
-      font-weight: bold;
-    }
-    .cart-summary {
-      margin-top: 16px;
-      padding-top: 12px;
-      border-top: 2px solid var(--border);
-      font-size: 14px;
-    }
-    .summary-row {
-      display: flex;
-      justify-content: space-between;
-      margin-bottom: 6px;
-    }
-    .summary-total {
-      font-size: 18px;
-      font-weight: 800;
-      color: var(--dark);
-      margin-top: 8px;
-      margin-bottom: 14px;
-    }
-
-    /* Form Elemanları */
-    .form-group { margin-bottom: 12px; }
-    .form-group label {
-      display: block;
-      font-size: 13px;
-      font-weight: 600;
-      margin-bottom: 4px;
-    }
-    .form-group input, .form-group select {
-      width: 100%;
-      padding: 10px;
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      font-size: 14px;
-    }
-
-    footer {
-      background: #1a1a1a;
-      color: #ccc;
-      text-align: center;
-      padding: 24px 16px;
-      font-size: 13px;
-    }
-  </style>
+  <title>ECD Seramik | 60x120 Porselen Seramik, Su Tesisatı &amp; Hırdavat</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <!-- Üst İletişim Barı (2 Telefon + 2 WhatsApp) -->
+  <!-- Üst İletişim Barı (2 Telefon + 2 WhatsApp + Gizli Yönetici Bağlantısı) -->
   <div class="top-bar">
     <div class="top-bar-inner">
       <div><strong>ECD Seramik</strong> — Sadece 60x120 cm Porselen Seramik, Su Tesisatı ve Hırdavat</div>
       <div class="contact-links">
-        <a href="tel:+905000000001">📞 Hat 1: 0500 000 00 01</a>
-        <a href="tel:+905000000002">📞 Hat 2: 0500 000 00 02</a>
-        <a href="https://wa.me/905000000001" target="_blank" class="wa-link">💬 WhatsApp 1</a>
-        <a href="https://wa.me/905000000002" target="_blank" class="wa-link">💬 WhatsApp 2</a>
+        <a id="phone1Link" href="tel:+905000000001">Hat 1: 0500 000 00 01</a>
+        <a id="phone2Link" href="tel:+905000000002">Hat 2: 0500 000 00 02</a>
+        <a id="wa1Link" href="https://wa.me/905000000001" target="_blank" rel="noopener" class="wa-link">WhatsApp 1</a>
+        <a id="wa2Link" href="https://wa.me/905000000002" target="_blank" rel="noopener" class="wa-link">WhatsApp 2</a>
+        <button type="button" class="stealth-admin-link" onclick="openAdminGate()">Yönetici</button>
       </div>
     </div>
   </div>
@@ -430,9 +38,8 @@
       </div>
 
       <div class="header-actions">
-        <button class="btn btn-outline" onclick="openUploadModal()">+ Yeni Ürün / Resim Yükle</button>
-        <button class="btn btn-primary" onclick="openCartModal()">
-          🛒 Sepet <span class="cart-count" id="cartCount">0</span>
+        <button type="button" class="btn btn-primary" onclick="openCartModal()">
+          Sepet <span class="cart-count" id="cartCount">0</span>
         </button>
       </div>
     </div>
@@ -441,10 +48,10 @@
   <!-- Kategoriler -->
   <div class="categories-bar">
     <div class="categories-inner">
-      <button class="cat-btn active" onclick="filterCategory('Tümü', this)">Tümü</button>
-      <button class="cat-btn" onclick="filterCategory('Seramik', this)">Seramik (Sadece 60x120)</button>
-      <button class="cat-btn" onclick="filterCategory('Su Tesisatı', this)">Su Tesisatı</button>
-      <button class="cat-btn" onclick="filterCategory('Hırdavat', this)">Hırdavat</button>
+      <button type="button" class="cat-btn active" onclick="filterCategory('Tümü', this)">Tümü</button>
+      <button type="button" class="cat-btn" onclick="filterCategory('Seramik', this)">Seramik (Sadece 60x120)</button>
+      <button type="button" class="cat-btn" onclick="filterCategory('Su Tesisatı', this)">Su Tesisatı</button>
+      <button type="button" class="cat-btn" onclick="filterCategory('Hırdavat', this)">Hırdavat</button>
     </div>
   </div>
 
@@ -453,7 +60,7 @@
     <div class="hero-box">
       <div>
         <h2>60x120 cm Porselen Seramik Koleksiyonu</h2>
-        <p>Tek ölçü, en yüksek kalite. Ayrıca tüm su tesisatı ve hırdavat ihtiyaçlarınız tek adreste.</p>
+        <p>Tek ölçü, yüksek kalite. Su tesisatı ve hırdavat ürünleri tek adreste.</p>
       </div>
       <div class="hero-badge">650 TL / m²</div>
     </div>
@@ -469,56 +76,110 @@
     <div class="modal">
       <div class="modal-header">
         <h3>Alışveriş Sepetim</h3>
-        <button class="close-btn" onclick="closeModal('cartModal')">&times;</button>
+        <button type="button" class="close-btn" onclick="closeModal('cartModal')">&times;</button>
       </div>
       <div id="cartItems"></div>
       <div class="cart-summary">
         <div class="summary-row"><span>Ara Toplam:</span><span id="subTotal">0 TL</span></div>
         <div class="summary-row"><span>Kargo Ücreti:</span><span id="shippingCost">0 TL</span></div>
         <div class="summary-row summary-total"><span>Genel Toplam:</span><span id="grandTotal">0 TL</span></div>
-        <button class="btn btn-wa" onclick="orderViaWhatsApp()">WhatsApp ile Sipariş Ver</button>
+        <button type="button" class="btn btn-wa" onclick="orderViaWhatsApp()">WhatsApp ile Sipariş Ver</button>
       </div>
     </div>
   </div>
 
-  <!-- Yeni Ürün / Resim Yükle Modalı -->
-  <div class="modal-overlay" id="uploadModal">
-    <div class="modal">
+  <!-- Şifre Giriş Modalı -->
+  <div class="modal-overlay" id="adminAuthModal">
+    <div class="modal modal-sm">
       <div class="modal-header">
-        <h3>Yeni Ürün / Resim Yükle</h3>
-        <button class="close-btn" onclick="closeModal('uploadModal')">&times;</button>
+        <h3>Yönetici Girişi</h3>
+        <button type="button" class="close-btn" onclick="closeModal('adminAuthModal')">&times;</button>
       </div>
-      <form id="uploadForm">
+      <form id="adminAuthForm">
         <div class="form-group">
-          <label>Ürün Adı</label>
-          <input type="text" id="prodName" required placeholder="Örn: 60x120 Beyaz Mermer Seramik">
+          <label for="adminPassInput">Panel Şifresi</label>
+          <input type="password" id="adminPassInput" required autocomplete="off" placeholder="456">
+          <div class="error-text" id="adminAuthError"></div>
         </div>
-        <div class="form-group">
-          <label>Kategori</label>
-          <select id="prodCategory">
-            <option value="Seramik">Seramik (60x120)</option>
-            <option value="Su Tesisatı">Su Tesisatı</option>
-            <option value="Hırdavat">Hırdavat</option>
-          </select>
-        </div>
-        <div class="form-group">
-          <label>Fiyat (TL)</label>
-          <input type="number" id="prodPrice" required value="650">
-        </div>
-        <div class="form-group">
-          <label>Birim</label>
-          <select id="prodUnit">
-            <option value="m²">m²</option>
-            <option value="Adet">Adet</option>
-            <option value="Kutu">Kutu</option>
-          </select>
-        </div>
-        <div class="form-group">
-          <label>Ürün Fotoğrafı Seç</label>
-          <input type="file" id="prodImage" accept="image/*" required>
-        </div>
-        <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center;">Ürünü Siteye Ekle</button>
+        <button type="submit" class="btn btn-primary full-btn">Giriş Yap</button>
       </form>
+    </div>
+  </div>
+
+  <!-- Yönetici Paneli Modalı -->
+  <div class="modal-overlay" id="adminPanelModal">
+    <div class="modal modal-lg">
+      <div class="modal-header">
+        <h3>ECD Seramik — Yönetici Paneli</h3>
+        <button type="button" class="close-btn" onclick="closeModal('adminPanelModal')">&times;</button>
+      </div>
+
+      <section class="admin-section">
+        <h4>İletişim Hatları (Telefon &amp; WhatsApp)</h4>
+        <form id="contactForm" class="admin-grid">
+          <div class="form-group">
+            <label for="phone1Input">Telefon Hattı 1</label>
+            <input type="text" id="phone1Input" required>
+          </div>
+          <div class="form-group">
+            <label for="phone2Input">Telefon Hattı 2</label>
+            <input type="text" id="phone2Input" required>
+          </div>
+          <div class="form-group">
+            <label for="wa1Input">WhatsApp 1 (905...)</label>
+            <input type="text" id="wa1Input" required>
+          </div>
+          <div class="form-group">
+            <label for="wa2Input">WhatsApp 2 (905...)</label>
+            <input type="text" id="wa2Input" required>
+          </div>
+          <div class="full-span">
+            <button type="submit" class="btn btn-primary">Hatları Kaydet</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="admin-section">
+        <h4>Yeni Ürün / Resim Ekle</h4>
+        <form id="uploadForm">
+          <div class="form-group">
+            <label for="prodName">Ürün Adı</label>
+            <input type="text" id="prodName" required placeholder="Örn: 60x120 Calacatta Porselen">
+          </div>
+          <div class="admin-grid">
+            <div class="form-group">
+              <label for="prodCategory">Kategori</label>
+              <select id="prodCategory">
+                <option value="Seramik">Seramik (Sadece 60x120)</option>
+                <option value="Su Tesisatı">Su Tesisatı</option>
+                <option value="Hırdavat">Hırdavat</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="prodPrice">Fiyat (TL)</label>
+              <input type="number" id="prodPrice" required min="1" value="650">
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="prodUnit">Birim</label>
+            <select id="prodUnit">
+              <option value="m²">m²</option>
+              <option value="Adet">Adet</option>
+              <option value="Kutu">Kutu</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="prodImage">Ürün Fotoğrafı Seç</label>
+            <input type="file" id="prodImage" accept="image/*" required>
+          </div>
+          <button type="submit" class="btn btn-primary full-btn">Ürünü Siteye Ekle</button>
+        </form>
+      </section>
+
+      <section class="admin-section admin-footer-actions">
+        <button type="button" class="btn btn-outline" onclick="resetStoreDefaults()">Varsayılanlara Dön</button>
+        <button type="button" class="btn btn-danger" onclick="lockAdmin()">Çıkış Yap</button>
+      </section>
     </div>
   </div>
 
@@ -527,14 +188,19 @@
   </footer>
 
   <script>
-    // Başlangıç Ürünleri (Sadece 60x120 Seramikler + Su Tesisatı + Hırdavat)
-    let products = [
+    const ADMIN_PASS = "456";
+    const STORAGE_KEYS = {
+      products: "ecd_products_v1",
+      contacts: "ecd_contacts_v1"
+    };
+
+    const DEFAULT_PRODUCTS = [
       { id: 1, name: "60x120 cm Beyaz Mermer Porselen Seramik", category: "Seramik", price: 650, unit: "m²", image: "1000036731.jpg" },
       { id: 2, name: "60x120 cm Gri Damarlı Mermer Seramik", category: "Seramik", price: 650, unit: "m²", image: "1000036722.jpg" },
       { id: 3, name: "60x120 cm Gold-Siyah Damarlı Seramik", category: "Seramik", price: 650, unit: "m²", image: "1000036724.jpg" },
       { id: 4, name: "60x120 cm Açık Gri Mermer Seramik", category: "Seramik", price: 650, unit: "m²", image: "1000036726.jpg" },
       { id: 5, name: "PPRC Su Tesisat Borusu (20 mm)", category: "Su Tesisatı", price: 120, unit: "Adet", image: "https://via.placeholder.com/400x300?text=PPRC+Boru" },
-      { id: 6, name: "Pirinc Küresel Su Vanası", category: "Su Tesisatı", price: 185, unit: "Adet", image: "https://via.placeholder.com/400x300?text=Su+Vanasi" },
+      { id: 6, name: "Pirinç Küresel Su Vanası", category: "Su Tesisatı", price: 185, unit: "Adet", image: "https://via.placeholder.com/400x300?text=Su+Vanasi" },
       { id: 7, name: "Şeffaf Silikon (280 ml)", category: "Hırdavat", price: 95, unit: "Adet", image: "https://via.placeholder.com/400x300?text=Seffaf+Silikon" },
       { id: 8, name: "Beyaz Banyo Silikonu", category: "Hırdavat", price: 110, unit: "Adet", image: "https://via.placeholder.com/400x300?text=Beyaz+Silikon" },
       { id: 9, name: "Metal Silikon Tabancası", category: "Hırdavat", price: 160, unit: "Adet", image: "https://via.placeholder.com/400x300?text=Silikon+Tabancasi" },
@@ -542,24 +208,80 @@
       { id: 11, name: "Derz Dolgu (5 kg)", category: "Hırdavat", price: 210, unit: "Adet", image: "https://via.placeholder.com/400x300?text=Derz+Dolgu" }
     ];
 
+    const DEFAULT_CONTACTS = {
+      phone1: "0500 000 00 01",
+      phone2: "0500 000 00 02",
+      wa1: "905000000001",
+      wa2: "905000000002"
+    };
+
+    function loadProducts() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEYS.products);
+        const parsed = raw ? JSON.parse(raw) : null;
+        return Array.isArray(parsed) && parsed.length ? parsed : [...DEFAULT_PRODUCTS];
+      } catch {
+        return [...DEFAULT_PRODUCTS];
+      }
+    }
+
+    function loadContacts() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEYS.contacts);
+        return raw ? { ...DEFAULT_CONTACTS, ...JSON.parse(raw) } : { ...DEFAULT_CONTACTS };
+      } catch {
+        return { ...DEFAULT_CONTACTS };
+      }
+    }
+
+    let products = loadProducts();
+    let contacts = loadContacts();
     let cart = [];
     let currentCategory = "Tümü";
+    let adminUnlocked = false;
     const SHIPPING_FEE = 150;
     const FREE_SHIPPING_LIMIT = 5000;
 
-    // Ürünleri Ekrana Çiz
+    function digitsOnly(val) {
+      return String(val || "").replace(/\D+/g, "");
+    }
+
+    function applyContactsUI() {
+      const p1 = digitsOnly(contacts.phone1);
+      const p2 = digitsOnly(contacts.phone2);
+      const w1 = digitsOnly(contacts.wa1);
+      const w2 = digitsOnly(contacts.wa2);
+
+      const phone1El = document.getElementById("phone1Link");
+      const phone2El = document.getElementById("phone2Link");
+      const wa1El = document.getElementById("wa1Link");
+      const wa2El = document.getElementById("wa2Link");
+
+      phone1El.href = `tel:+${p1}`;
+      phone1El.textContent = `Hat 1: ${contacts.phone1}`;
+      phone2El.href = `tel:+${p2}`;
+      phone2El.textContent = `Hat 2: ${contacts.phone2}`;
+      wa1El.href = `https://wa.me/${w1}`;
+      wa2El.href = `https://wa.me/${w2}`;
+
+      document.getElementById("phone1Input").value = contacts.phone1;
+      document.getElementById("phone2Input").value = contacts.phone2;
+      document.getElementById("wa1Input").value = contacts.wa1;
+      document.getElementById("wa2Input").value = contacts.wa2;
+    }
+
     function renderProducts() {
       const grid = document.getElementById("productsGrid");
-      const query = document.getElementById("searchInput").value.toLowerCase();
+      const query = document.getElementById("searchInput").value.trim().toLowerCase();
       grid.innerHTML = "";
 
-      const filtered = products.filter(p => {
+      const filtered = products.filter((p) => {
         const matchCat = currentCategory === "Tümü" || p.category === currentCategory;
         const matchSearch = p.name.toLowerCase().includes(query) || p.category.toLowerCase().includes(query);
         return matchCat && matchSearch;
       });
 
-      filtered.forEach(p => {
+      filtered.forEach((p) => {
         const card = document.createElement("div");
         card.className = "product-card";
         card.innerHTML = `
@@ -568,48 +290,44 @@
             <div class="product-cat">${p.category}</div>
             <div class="product-title">${p.name}</div>
             <div class="product-price">${p.price} TL <span>/ ${p.unit}</span></div>
-            <button class="btn btn-primary" style="width:100%; justify-content:center;" onclick="addToCart(${p.id})">Sepete Ekle</button>
+            <button type="button" class="btn btn-primary full-btn" onclick="addToCart(${p.id})">Sepete Ekle</button>
           </div>
         `;
         grid.appendChild(card);
       });
     }
 
-    // Kategori Filtrele
     function filterCategory(cat, btn) {
       currentCategory = cat;
-      document.querySelectorAll(".cat-btn").forEach(b => b.classList.remove("active"));
+      document.querySelectorAll(".cat-btn").forEach((b) => b.classList.remove("active"));
       btn.classList.add("active");
       renderProducts();
     }
 
-    // Canlı Arama
     document.getElementById("searchInput").addEventListener("input", renderProducts);
 
-    // Sepete Ekle
     function addToCart(id) {
-      const existing = cart.find(item => item.id === id);
+      const existing = cart.find((item) => item.id === id);
       if (existing) {
         existing.qty++;
       } else {
-        const prod = products.find(p => p.id === id);
+        const prod = products.find((p) => p.id === id);
+        if (!prod) return;
         cart.push({ ...prod, qty: 1 });
       }
       updateCartUI();
     }
 
-    // Adet Arttır / Azalt
     function changeQty(id, delta) {
-      const item = cart.find(i => i.id === id);
+      const item = cart.find((i) => i.id === id);
       if (!item) return;
       item.qty += delta;
       if (item.qty <= 0) {
-        cart = cart.filter(i => i.id !== id);
+        cart = cart.filter((i) => i.id !== id);
       }
       updateCartUI();
     }
 
-    // Sepet Görünümünü Güncelle
     function updateCartUI() {
       const count = cart.reduce((sum, i) => sum + i.qty, 0);
       document.getElementById("cartCount").textContent = count;
@@ -618,9 +336,9 @@
       container.innerHTML = "";
 
       if (cart.length === 0) {
-        container.innerHTML = "<p style='color:#666; text-align:center; padding:20px 0;'>Sepetiniz şu an boş.</p>";
+        container.innerHTML = "<p class='empty-cart'>Sepetiniz şu an boş.</p>";
       } else {
-        cart.forEach(item => {
+        cart.forEach((item) => {
           const row = document.createElement("div");
           row.className = "cart-item";
           row.innerHTML = `
@@ -630,9 +348,9 @@
               <div class="cart-item-price">${item.price * item.qty} TL (${item.qty} ${item.unit})</div>
             </div>
             <div class="qty-controls">
-              <button class="qty-btn" onclick="changeQty(${item.id}, -1)">-</button>
+              <button type="button" class="qty-btn" onclick="changeQty(${item.id}, -1)">-</button>
               <span>${item.qty}</span>
-              <button class="qty-btn" onclick="changeQty(${item.id}, 1)">+</button>
+              <button type="button" class="qty-btn" onclick="changeQty(${item.id}, 1)">+</button>
             </div>
           `;
           container.appendChild(row);
@@ -648,34 +366,79 @@
       document.getElementById("grandTotal").textContent = `${grandTotal} TL`;
     }
 
-    // WhatsApp Sipariş
     function orderViaWhatsApp() {
       if (cart.length === 0) return alert("Sepetiniz boş!");
       let text = "Merhaba ECD Seramik, sipariş vermek istiyorum:%0A%0A";
-      cart.forEach(i => {
+      cart.forEach((i) => {
         text += `- ${i.name}: ${i.qty} ${i.unit} (${i.price * i.qty} TL)%0A`;
       });
       const total = document.getElementById("grandTotal").textContent;
       text += `%0AToplam: ${total}`;
-      window.open(`https://wa.me/905000000001?text=${text}`, "_blank");
+      const waTarget = digitsOnly(contacts.wa1) || DEFAULT_CONTACTS.wa1;
+      window.open(`https://wa.me/${waTarget}?text=${text}`, "_blank");
     }
 
-    // Modal Kontrolleri
     function openCartModal() { document.getElementById("cartModal").classList.add("open"); }
-    function openUploadModal() { document.getElementById("uploadModal").classList.add("open"); }
-    function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+    function closeModal(id) {
+      const overlay = document.getElementById(id);
+      if (!overlay || !overlay.classList.contains("open")) return;
+      overlay.classList.add("closing");
+      setTimeout(() => {
+        overlay.classList.remove("closing", "open");
+      }, 170);
+    }
 
-    // Yeni Ürün ve Resim Yükleme
-    document.getElementById("uploadForm").addEventListener("submit", function(e) {
+    function openAdminGate() {
+      if (adminUnlocked) {
+        document.getElementById("adminPanelModal").classList.add("open");
+        return;
+      }
+      document.getElementById("adminAuthError").textContent = "";
+      document.getElementById("adminPassInput").value = "";
+      document.getElementById("adminAuthModal").classList.add("open");
+    }
+
+    function lockAdmin() {
+      adminUnlocked = false;
+      closeModal("adminPanelModal");
+    }
+
+    document.getElementById("adminAuthForm").addEventListener("submit", function (e) {
       e.preventDefault();
-      const name = document.getElementById("prodName").value;
+      const input = document.getElementById("adminPassInput").value.trim();
+      if (input !== ADMIN_PASS) {
+        document.getElementById("adminAuthError").textContent = "Şifre hatalı.";
+        return;
+      }
+      adminUnlocked = true;
+      closeModal("adminAuthModal");
+      document.getElementById("adminPanelModal").classList.add("open");
+    });
+
+    document.getElementById("contactForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      contacts = {
+        phone1: document.getElementById("phone1Input").value.trim(),
+        phone2: document.getElementById("phone2Input").value.trim(),
+        wa1: digitsOnly(document.getElementById("wa1Input").value),
+        wa2: digitsOnly(document.getElementById("wa2Input").value)
+      };
+      localStorage.setItem(STORAGE_KEYS.contacts, JSON.stringify(contacts));
+      applyContactsUI();
+      alert("Hatlar güncellendi.");
+    });
+
+    document.getElementById("uploadForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const name = document.getElementById("prodName").value.trim();
       const category = document.getElementById("prodCategory").value;
       const price = Number(document.getElementById("prodPrice").value);
       const unit = document.getElementById("prodUnit").value;
       const file = document.getElementById("prodImage").files[0];
+      if (!file) return;
 
       const reader = new FileReader();
-      reader.onload = function(event) {
+      reader.onload = function (event) {
         products.unshift({
           id: Date.now(),
           name,
@@ -684,14 +447,29 @@
           unit,
           image: event.target.result
         });
+        try {
+          localStorage.setItem(STORAGE_KEYS.products, JSON.stringify(products));
+        } catch {
+          alert("Görsel tarayıcı kotasını aştı; ürün bu oturumda eklendi.");
+        }
         renderProducts();
-        closeModal("uploadModal");
         e.target.reset();
+        alert("Ürün eklendi.");
       };
       reader.readAsDataURL(file);
     });
 
-    // İlk yükleme
+    function resetStoreDefaults() {
+      if (!confirm("Ürünleri ve hatları varsayılana döndürmek istiyor musun?")) return;
+      products = [...DEFAULT_PRODUCTS];
+      contacts = { ...DEFAULT_CONTACTS };
+      localStorage.removeItem(STORAGE_KEYS.products);
+      localStorage.removeItem(STORAGE_KEYS.contacts);
+      applyContactsUI();
+      renderProducts();
+    }
+
+    applyContactsUI();
     renderProducts();
     updateCartUI();
   </script>
