@@ -3,305 +3,239 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ECD Seramik | terme / Çarşamba</title>
-  <link rel="icon" type="image/png" href="logo.png" />
+  <title>ECD Seramik | Seramik, Tesisat ve Yapı Malzemeleri</title>
+  <meta
+    name="description"
+    content="ECD Seramik — Söğütlü Merkez Işıklar, Çarşamba / Samsun. Seramik, granit, vitrifiye, tesisat ve yapı malzemeleri."
+  />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <span class="brand-mark">EGD</span>
+        <div>
+          <strong>EGD Seramik</strong>
+          <small>Söğütlü Merkez Işıklar, Çarşamba / Samsun</small>
+        </div>
+      </div>
 
-  <!-- Üst Menü -->
-  <header class="header">
-    <div class="container header-inner">
-      <div class="logo">ECD <span>SERAMİK</span></div>
       <nav class="nav">
-        <a href="#vitrin">Vitrin</a>
-        <a href="#isler">Yaptığımız İşler</a>
-        <a href="#fiyatlar">Fiyat Listesi</a>
+        <a href="#urunler">Ürünler</a>
+        <a href="#projeler">Yaptığımız İşler</a>
         <a href="#iletisim">İletişim</a>
       </nav>
+
+      <div class="header-lines" id="headerLines"></div>
     </div>
   </header>
 
-  <!-- Giriş Alanı -->
-  <section class="hero">
-    <div class="container hero-content">
-      <span class="badge">terme Çarşamba • Söğütlü Merkez</span>
-      <h1>ECD <span>SERAMİK</span></h1>
-      <p>
-        Seramik, fayans, granit, hırdavat malzemeleri, temiz su boruları ve
-        koruge altyapı borularında güvenilir adres.
-      </p>
-      <div class="hero-actions">
-        <a href="#fiyatlar" class="btn btn-primary">Fiyat Listesini Gör</a>
-        <a href="tel:05448025554" class="btn btn-outline">544 802 55 54. Hat: Ara</a>
-        <a href="tel:05434635108" class="btn btn-outline">543 463 51 08. Hat: Ara</a>
-        <a href="https://wa.me/905448025554" target="_blank" rel="noopener" class="btn btn-whatsapp">WhatsApp</a>
-      </div>
-      <p class="hours-note">Çalışma Saatleri: <strong>08:00 – 17:00</strong></p>
-    </div>
-  </section>
-
-  <!-- Dükkan ve Vitrin Görselleri -->
-  <section id="vitrin" class="section section-light">
-    <div class="container">
-      <div class="section-head">
-        <h2>Mağazamız ve Ürün Vitrini</h2>
-        <p>Kendi dükkan ve ürün fotoğraflarını ekleyebileceğin iki vitrin alanı</p>
-      </div>
-
-      <div class="showcase-grid">
-        <article class="showcase-card">
-          <div class="photo-box">
-            <!-- Dükkan fotoğrafı eklendiğinde src kısmını kendi görselinle değiştir -->
-            <img src="dukkan.jpg" alt="ECD Seramik Dükkan Görünümü" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-            <div class="photo-placeholder">
-              <strong>Dükkan Görseli Alanı</strong>
-              <span><code>dukkan.jpg</code> dosyasını klasöre koy veya link ekle</span>
-            </div>
-          </div>
-          <div class="card-body">
-            <h3>ECD Seramik Dükkanı</h3>
-            <p>Söğütlü Merkez'deki mağazamızda seramik, boru ve hırdavat çeşitlerini yerinde inceleyebilirsiniz.</p>
-          </div>
-        </article>
-
-        <article class="showcase-card">
-          <div class="photo-box">
-            <!-- İkinci ürün/vitrin fotoğrafı eklendiğinde src kısmını güncelle -->
-            <img src="urun-vitrini.jpg" alt="ECD Seramik Ürün Vitrini" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-            <div class="photo-placeholder">
-              <strong>İkinci Görsel Alanı</strong>
-              <span><code>urun-vitrini.jpg</code> dosyasını klasöre koy veya link ekle</span>
-            </div>
-          </div>
-          <div class="card-body">
-            <h3>Ürün ve Malzeme Vitrini</h3>
-            <p>Yer-duvar seramikleri, temiz su ve koruge borular ile hırdavat ürünlerimiz bir arada.</p>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- Kayan Yaptığımız İşler -->
-  <section id="isler" class="section section-dark">
-    <div class="container">
-      <div class="section-head">
-        <h2>Yaptığımız <span>İşler</span></h2>
-        <p>Tamamladığımız uygulama ve malzeme tedarik işlerinden seçmeler</p>
-      </div>
-
-      <div class="marquee-wrapper">
-        <div class="marquee-track">
-          <div class="work-card">
-            <span class="work-tag">Seramik Uygulama</span>
-            <h3>Banyo ve Mutfak Fayans Döşeme</h3>
-            <p>Kaymaz yer seramiği ve duvar fayansı uygulamaları.</p>
-          </div>
-          <div class="work-card">
-            <span class="work-tag">Altyapı</span>
-            <h3>Koruge Boru Hattı Malzemeleri</h3>
-            <p>Çift cidarlı koruge boru ve ek parça tedariki.</p>
-          </div>
-          <div class="work-card">
-            <span class="work-tag">Tesisat</span>
-            <h3>Temiz Su Tesisat Boruları</h3>
-            <p>PPRC boru, vana ve bağlantı elemanları.</p>
-          </div>
-          <div class="work-card">
-            <span class="work-tag">Hırdavat</span>
-            <h3>Usta ve Tadilat Hırdavatı</h3>
-            <p>Silikon, mastik, kesici disk, dübel ve el aletleri.</p>
-          </div>
-
-          <!-- Sonsuz kayma için tekrar -->
-          <div class="work-card">
-            <span class="work-tag">Seramik Uygulama</span>
-            <h3>Banyo ve Mutfak Fayans Döşeme</h3>
-            <p>Kaymaz yer seramiği ve duvar fayansı uygulamaları.</p>
-          </div>
-          <div class="work-card">
-            <span class="work-tag">Altyapı</span>
-            <h3>Koruge Boru Hattı Malzemeleri</h3>
-            <p>Çift cidarlı koruge boru ve ek parça tedariki.</p>
-          </div>
-          <div class="work-card">
-            <span class="work-tag">Tesisat</span>
-            <h3>Temiz Su Tesisat Boruları</h3>
-            <p>PPRC boru, vana ve bağlantı elemanları.</p>
-          </div>
-          <div class="work-card">
-            <span class="work-tag">Hırdavat</span>
-            <h3>Usta ve Tadilat Hırdavatı</h3>
-            <p>Silikon, mastik, kesici disk, dübel ve el aletleri.</p>
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="badge">Yapı Malzemeleri &amp; Uygulama</span>
+          <h1>Seramik, tesisat ve hırdavatta net çözüm.</h1>
+          <p>
+            Mağaza ve şantiye teslimi ürünler, tamamlanmış uygulamalar ve iki telefon / iki WhatsApp hattıyla doğrudan sipariş.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#urunler">Ürünleri İncele</a>
+            <a class="btn btn-ghost" id="heroWa1" href="#" target="_blank" rel="noopener">WhatsApp Hat 1</a>
+            <a class="btn btn-ghost" id="heroWa2" href="#" target="_blank" rel="noopener">WhatsApp Hat 2</a>
           </div>
         </div>
-      </div>
-    </div>
-  </section>
 
-  <!-- Fiyat Listesi -->
-  <section id="fiyatlar" class="section section-light">
-    <div class="container">
-      <div class="section-head">
-        <h2>Fiyat Listesi</h2>
-        <p>Seramik, hırdavat malzemeleri, temiz su boruları ve koruge boru fiyatları (örnek liste)</p>
+        <aside class="panel">
+          <h2>Hızlı Hat Bilgisi</h2>
+          <p class="muted">Kodda sadece <code>SITE_CONFIG</code> alanındaki numaraları değiştir.</p>
+          <div id="quickLines" class="line-list"></div>
+        </aside>
       </div>
+    </section>
 
-      <div class="price-group">
-        <h3>Seramik &amp; Fayans</h3>
-        <table class="price-table">
-          <thead>
-            <tr>
-              <th>Ürün Adı</th>
-              <th>Birim</th>
-              <th>Fiyat</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>Yer Seramiği (45x45 cm)</td>
-              <td>m²</td>
-              <td>240 ₺</td>
-            </tr>
-            <tr>
-              <td>Duvar Fayansı (30x60 cm)</td>
-              <td>m²</td>
-              <td>260 ₺</td>
-            </tr>
-            <tr>
-              <td>Seramik Yapıştırıcısı (25 kg)</td>
-              <td>Torba</td>
-              <td>290 ₺</td>
-            </tr>
-          </tbody>
-        </table>
+    <section class="section" id="urunler">
+      <div class="container">
+        <div class="section-head">
+          <h2>Ürünler</h2>
+          <div class="filters" id="productFilters"></div>
+        </div>
+        <div class="grid" id="productGrid"></div>
       </div>
+    </section>
 
-      <div class="price-group">
-        <h3>Hırdavat Malzemeleri</h3>
-        <table class="price-table">
-          <thead>
-            <tr>
-              <th>Ürün Adı</th>
-              <th>Birim</th>
-              <th>Fiyat</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>Silikon / Mastik</td>
-              <td>Adet</td>
-              <td>110 ₺</td>
-            </tr>
-            <tr>
-              <td>Elmas Kesici Disk</td>
-              <td>Adet</td>
-              <td>165 ₺</td>
-            </tr>
-            <tr>
-              <td>Dübel &amp; Vida Kutusu</td>
-              <td>Kutu</td>
-              <td>140 ₺</td>
-            </tr>
-          </tbody>
-        </table>
+    <section class="section section-alt" id="projeler">
+      <div class="container">
+        <div class="section-head">
+          <h2>Yaptığımız İşler</h2>
+          <div class="filters" id="projectFilters"></div>
+        </div>
+        <div class="grid" id="projectGrid"></div>
       </div>
+    </section>
 
-      <div class="price-group">
-        <h3>Temiz Su Boruları</h3>
-        <table class="price-table">
-          <thead>
-            <tr>
-              <th>Ürün Adı</th>
-              <th>Birim</th>
-              <th>Fiyat</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>PPRC Temiz Su Borusu (20 mm - 4m)</td>
-              <td>Boy</td>
-              <td>180 ₺</td>
-            </tr>
-            <tr>
-              <td>PPRC Temiz Su Borusu (25 mm - 4m)</td>
-              <td>Boy</td>
-              <td>250 ₺</td>
-            </tr>
-            <tr>
-              <td>Küresel Vana / Dirsek / Manşon</td>
-              <td>Adet</td>
-              <td>45 ₺</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
+    <section class="section" id="iletisim">
+      <div class="container contact-box">
+        <div>
+          <h2>İletişim ve Sipariş</h2>
+          <p id="addressText"></p>
+          <div id="footerLines" class="line-list"></div>
+        </div>
 
-      <div class="price-group">
-        <h3>Koruge Borular</h3>
-        <table class="price-table">
-          <thead>
-            <tr>
-              <th>Ürün Adı</th>
-              <th>Birim</th>
-              <th>Fiyat</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>Koruge Boru Ø150 mm</td>
-              <td>Metre</td>
-              <td>320 ₺</td>
-            </tr>
-            <tr>
-              <td>Koruge Boru Ø200 mm</td>
-              <td>Metre</td>
-              <td>450 ₺</td>
-            </tr>
-            <tr>
-              <td>Koruge Conta &amp; Bağlantı Parçası</td>
-              <td>Adet</td>
-              <td>95 ₺</td>
-            </tr>
-          </tbody>
-        </table>
+        <form class="quote-form" id="quoteForm">
+          <label>
+            Hat Seçimi
+            <select id="lineSelect"></select>
+          </label>
+          <label>
+            Ad Soyad
+            <input type="text" id="customerName" placeholder="Örn: Ahmet Yılmaz" required />
+          </label>
+          <label>
+            Not / Metraj
+            <textarea id="customerNote" rows="3" placeholder="Ürün adı, m² veya adet yazın..."></textarea>
+          </label>
+          <button class="btn btn-primary" type="submit">WhatsApp ile Gönder</button>
+        </form>
       </div>
-    </div>
-  </section>
-
-  <!-- İletişim, Saatler ve Adres -->
-  <section id="iletisim" class="section section-dark">
-    <div class="container contact-grid">
-      <div class="contact-card">
-        <h3>Çalışma Saatleri</h3>
-        <p class="big-text">08:00 – 17:00</p>
-        <p>Hafta içi ve uygun günlerde mağaza saatlerimiz bu şekildedir.</p>
-      </div>
-
-      <div class="contact-card">
-        <h3>Adres</h3>
-        <p class="big-text">terme Çarşamba Söğütlü Merkez</p>
-        <p>terme/ Çarşamba – Söğütlü Merkez</p>
-      </div>
-
-      <div class="contact-card">
-        <h3>Telefon ve WhatsApp Hatları</h3>
-        <ul class="line-list">
-          <li><strong>1. Telefon Hattı:</strong> <a href="tel:05448025554">0 544 802 55 54</a></li>
-          <li><strong>2. Telefon Hattı:</strong> <a href="tel:05434635108">0 543 463 51 08</a></li>
-          <li><strong>WhatsApp Hattı:</strong> <a href="https://wa.me/905448025554" target="_blank" rel="noopener">WhatsApp'tan Yaz</a></li>
-        </ul>
-      </div>
-    </div>
-  </section>
+    </section>
+  </main>
 
   <footer class="footer">
     <div class="container footer-inner">
-      <span>© 2026 ECD Seramik • terme Çarşamba Söğütlü Merkez</span>
-      <span>Çalışma Saatleri: 08:00 – 17:00</span>
+      <span>© <span id="year"></span> ECD Seramik</span>
+      <span>Söğütlü Merkez Işıklar, Çarşamba / Samsun</span>
     </div>
   </footer>
 
+  <script>
+    const SITE_CONFIG = {
+      companyName: "EGD Seramik",
+      address: "Söğütlü Merkez Işıklar Mevkii, Çarşamba / Samsun",
+      phones: [
+        { label: "Telefon Hat 1", display: "05434635108", raw: "0543 463 51 08" },
+        { label: "Telefon Hat 2", display: "05458025554", raw: "0545 802 55 54" }
+      ],
+      whatsapps: [
+        { label: "WhatsApp Hat 1", display: "0543 463 51 08", wa: "905434635108" },
+        { label: "WhatsApp Hat 2", display: "0545 802 55 54", wa: "905458025554" }
+      ]
+    };
+
+    const PRODUCTS = [
+      { id: 1, cat: "Seramik", name: "60x120 Mat Granit", unit: "m²", price: "650 TL", desc: "Zemin ve duvar kullanımına uygun rektifiyeli seri." },
+      { id: 2, cat: "Tesisat", name: "PPRC Boru & Ek Parça Seti", unit: "paket", price: "1.250 TL", desc: "Temiz su hattı için basınç dayanımlı tesisat grubu." },
+      { id: 3, cat: "Vitrifiye", name: "Asma Klozet & Gömme Rezervuar", unit: "takım", price: "6.400 TL", desc: "Yavaş kapanır kapaklı banyo çözümü." },
+      { id: 4, cat: "Yapı", name: "Seramik Yapıştırıcısı (25 kg)", unit: "çuval", price: "340 TL", desc: "İç ve dış mekân tutunma performansı." }
+    ];
+
+    const PROJECTS = [
+      { cat: "Mağaza", title: "Ticari Alan Zemin & Pano Uygulaması", place: "Çarşamba / Samsun", desc: "Granit kaplama, dağıtım panosu ve aydınlatma montajı." },
+      { cat: "Banyo", title: "Komple Banyo Yenileme", place: "Terme / Samsun", desc: "Su yalıtımı, duvar seramiği ve vitrifiye montajı." },
+      { cat: "Tesisat", title: "Daire & İş Yeri Tesisat Hattı", place: "Samsun", desc: "Temiz-pis su hatları ve vana grubu yenileme." }
+    ];
+
+    function waUrl(wa, text) {
+      return `https://wa.me/${wa}?text=${encodeURIComponent(text)}`;
+    }
+
+    function renderLines() {
+      const headerLines = document.getElementById("headerLines");
+      const quickLines = document.getElementById("quickLines");
+      const footerLines = document.getElementById("footerLines");
+      const lineSelect = document.getElementById("lineSelect");
+
+      headerLines.innerHTML = SITE_CONFIG.phones
+        .map((p, i) => `<a class="pill" href="tel:${p.raw}">Tel ${i + 1}: ${p.display}</a>`)
+        .join("");
+
+      const allHtml = [
+        ...SITE_CONFIG.phones.map((p) => `<a class="line-item" href="tel:${p.raw}"><strong>${p.label}</strong><span>${p.display}</span></a>`),
+        ...SITE_CONFIG.whatsapps.map((w) => `<a class="line-item" target="_blank" rel="noopener" href="${waUrl(w.wa, "Merhaba, EGD Seramik'ten bilgi almak istiyorum.")}"><strong>${w.label}</strong><span>${w.display}</span></a>`)
+      ].join("");
+
+      quickLines.innerHTML = allHtml;
+      footerLines.innerHTML = allHtml;
+
+      document.getElementById("heroWa1").href = waUrl(SITE_CONFIG.whatsapps[0].wa, "Merhaba ECD Seramik, Hat 1 üzerinden bilgi almak istiyorum.");
+      document.getElementById("heroWa2").href = waUrl(SITE_CONFIG.whatsapps[1].wa, "Merhaba ECD Seramik, Hat 2 üzerinden bilgi almak istiyorum.");
+      document.getElementById("addressText").textContent = SITE_CONFIG.address;
+
+      lineSelect.innerHTML = SITE_CONFIG.whatsapps
+        .map((w, i) => `<option value="${w.wa}">${w.label} (${w.display})</option>`)
+        .join("");
+    }
+
+    function renderFilterSection({ items, filterId, gridId, onCard }) {
+      const cats = ["Tümü", ...new Set(items.map((x) => x.cat))];
+      const filterEl = document.getElementById(filterId);
+      const gridEl = document.getElementById(gridId);
+      let active = "Tümü";
+
+      function draw() {
+        filterEl.innerHTML = cats
+          .map((c) => `<button type="button" class="filter-btn ${c === active ? "active" : ""}" data-cat="${c}">${c}</button>`)
+          .join("");
+        const list = active === "Tümü" ? items : items.filter((x) => x.cat === active);
+        gridEl.innerHTML = list.map(onCard).join("");
+        filterEl.querySelectorAll("button").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            active = btn.dataset.cat;
+            draw();
+          });
+        });
+      }
+      draw();
+    }
+
+    function orderProduct(name) {
+      const wa = document.getElementById("lineSelect").value || SITE_CONFIG.whatsapps[0].wa;
+      window.open(waUrl(wa, `Merhaba EGD Seramik, "${name}" için fiyat ve stok bilgisi alabilir miyim?`), "_blank", "noopener");
+    }
+
+    renderLines();
+
+    renderFilterSection({
+      items: PRODUCTS,
+      filterId: "productFilters",
+      gridId: "productGrid",
+      onCard: (p) => `
+        <article class="card">
+          <span class="tag">${p.cat}</span>
+          <h3>${p.name}</h3>
+          <p>${p.desc}</p>
+          <div class="card-foot">
+            <strong>${p.price} / ${p.unit}</strong>
+            <button type="button" class="btn btn-sm" onclick="orderProduct('${p.name.replace(/'/g, "\\'")}')">Teklif Al</button>
+          </div>
+        </article>
+      `
+    });
+
+    renderFilterSection({
+      items: PROJECTS,
+      filterId: "projectFilters",
+      gridId: "projectGrid",
+      onCard: (pr) => `
+        <article class="card">
+          <span class="tag">${pr.cat} · ${pr.place}</span>
+          <h3>${pr.title}</h3>
+          <p>${pr.desc}</p>
+        </article>
+      `
+    });
+
+    document.getElementById("quoteForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const wa = document.getElementById("lineSelect").value;
+      const name = document.getElementById("customerName").value.trim();
+      const note = document.getElementById("customerNote").value.trim();
+      const msg = `Merhaba EGD Seramik,\nAd Soyad: ${name}\nTalep: ${note || "Genel bilgi"}`;
+      window.open(waUrl(wa, msg), "_blank", "noopener");
+    });
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
 </body>
 </html>
