@@ -1,477 +1,150 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ECD Seramik | 60x120 Porselen Seramik, Su Tesisatı &amp; Hırdavat</title>
-  <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ECD Seramik — 60x120 Seramik, Çelik Kapı, Tesisat ve Hırdavat</title>
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-
-  <!-- Üst İletişim Barı (2 Telefon + 2 WhatsApp + Gizli Yönetici Bağlantısı) -->
-  <div class="top-bar">
-    <div class="top-bar-inner">
-      <div><strong>ECD Seramik</strong> — Sadece 60x120 cm Porselen Seramik, Su Tesisatı ve Hırdavat</div>
-      <div class="contact-links">
-        <a id="phone1Link" href="tel:+905434635108">Hat 1: 0543 463 51 08</a>
-        <a id="phone2Link" href="tel:+9055448025554">Hat 2: 0544 802 55 54</a>
-        <a id="wa1Link" href="https://wa.me/905434635108" target="_blank" rel="noopener" class="wa-link">WhatsApp 1</a>
-        <a id="wa2Link" href="https://wa.me/9055448025554" target="_blank" rel="noopener" class="wa-link">WhatsApp 2</a>
-        <button type="button" class="stealth-admin-link" onclick="openAdminGate()">Yönetici</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Header -->
-  <header>
-    <div class="header-inner">
-      <a href="#" class="logo">
-        <div class="logo-badge">ECD</div>
-        <div class="logo-text">
-          <h1>ECD Seramik</h1>
-          <span>60x120 Seramik • Tesisat • Hırdavat</span>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <span class="brand-badge">ECD</span>
+        <div>
+          <strong>ECD Seramik</strong>
+          <small>60x120 Seramik • Çelik Kapı • Su Tesisatı • Hırdavat</small>
         </div>
-      </a>
-
-      <div class="search-box">
-        <input type="text" id="searchInput" placeholder="Ürün ara... (örn: 60x120, silikon, boru)">
       </div>
 
-      <div class="header-actions">
-        <button type="button" class="btn btn-primary" onclick="openCartModal()">
-          Sepet <span class="cart-count" id="cartCount">0</span>
-        </button>
-      </div>
+      <div class="shipping-note">Kargo ücreti alıcıya aittir.</div>
+
+      <button class="cart-btn" id="openCartBtn" type="button">
+        Sepet (<span id="cartCount">0</span>)
+      </button>
     </div>
   </header>
 
-  <!-- Kategoriler -->
-  <div class="categories-bar">
-    <div class="categories-inner">
-      <button type="button" class="cat-btn active" onclick="filterCategory('Tümü', this)">Tümü</button>
-      <button type="button" class="cat-btn" onclick="filterCategory('Seramik', this)">Seramik (Sadece 60x120)</button>
-      <button type="button" class="cat-btn" onclick="filterCategory('Su Tesisatı', this)">Su Tesisatı</button>
-      <button type="button" class="cat-btn" onclick="filterCategory('Hırdavat', this)">Hırdavat</button>
-    </div>
-  </div>
+  <main class="container">
+    <section class="hero">
+      <h1>60x120 Porselen Seramik &amp; Yapı Malzemeleri</h1>
+      <p>Kargo ücreti alıcıya aittir. Sabit 150 TL kargo ücreti uygulanmaz.</p>
+    </section>
 
-  <!-- Banner -->
-  <section class="hero">
-    <div class="hero-box">
-      <div>
-        <h2>60x120 cm Porselen Seramik Koleksiyonu</h2>
-        <p>Tek ölçü, yüksek kalite. Su tesisatı ve hırdavat ürünleri tek adreste.</p>
-      </div>
-      <div class="hero-badge">650 TL / m²</div>
-    </div>
-  </section>
+    <nav class="categories" id="categoryBar" aria-label="Kategoriler">
+      <button class="cat-btn active" data-cat="all">Tümü</button>
+      <button class="cat-btn" data-cat="seramik">60x120 Seramik</button>
+      <button class="cat-btn" data-cat="kapi">Çelik Kapı</button>
+      <button class="cat-btn" data-cat="tesisat">Su Tesisatı</button>
+      <button class="cat-btn" data-cat="hirdavat">Hırdavat</button>
+    </nav>
 
-  <!-- Ürün Listesi -->
-  <main>
-    <div class="products-grid" id="productsGrid"></div>
+    <section class="grid" id="productGrid"></section>
   </main>
 
-  <!-- Sepet Modalı -->
-  <div class="modal-overlay" id="cartModal">
-    <div class="modal">
-      <div class="modal-header">
-        <h3>Alışveriş Sepetim</h3>
-        <button type="button" class="close-btn" onclick="closeModal('cartModal')">&times;</button>
-      </div>
-      <div id="cartItems"></div>
-      <div class="cart-summary">
-        <div class="summary-row"><span>Ara Toplam:</span><span id="subTotal">0 TL</span></div>
-        <div class="summary-row"><span>Kargo Ücreti:</span><span id="shippingCost">0 TL</span></div>
-        <div class="summary-row summary-total"><span>Genel Toplam:</span><span id="grandTotal">0 TL</span></div>
-        <button type="button" class="btn btn-wa" onclick="orderViaWhatsApp()">WhatsApp ile Sipariş Ver</button>
-      </div>
+  <aside class="cart-drawer" id="cartDrawer" aria-hidden="true">
+    <div class="cart-header">
+      <h2>Sepet</h2>
+      <button id="closeCartBtn" type="button">Kapat</button>
     </div>
-  </div>
-
-  <!-- Şifre Giriş Modalı -->
-  <div class="modal-overlay" id="adminAuthModal">
-    <div class="modal modal-sm">
-      <div class="modal-header">
-        <h3>Yönetici Girişi</h3>
-        <button type="button" class="close-btn" onclick="closeModal('adminAuthModal')">&times;</button>
-      </div>
-      <form id="adminAuthForm">
-        <div class="form-group">
-          <label for="adminPassInput">Panel Şifresi</label>
-          <input type="password" id="adminPassInput" required autocomplete="off" placeholder="456">
-          <div class="error-text" id="adminAuthError"></div>
-        </div>
-        <button type="submit" class="btn btn-primary full-btn">Giriş Yap</button>
-      </form>
+    <ul class="cart-items" id="cartItems"></ul>
+    <div class="cart-footer">
+      <p>Ara Toplam: <strong id="cartTotal">0 TL</strong></p>
+      <p class="muted">Kargo ücreti alıcıya aittir.</p>
     </div>
-  </div>
-
-  <!-- Yönetici Paneli Modalı -->
-  <div class="modal-overlay" id="adminPanelModal">
-    <div class="modal modal-lg">
-      <div class="modal-header">
-        <h3>ECD Seramik — Yönetici Paneli</h3>
-        <button type="button" class="close-btn" onclick="closeModal('adminPanelModal')">&times;</button>
-      </div>
-
-      <section class="admin-section">
-        <h4>İletişim Hatları (Telefon &amp; WhatsApp)</h4>
-        <form id="contactForm" class="admin-grid">
-          <div class="form-group">
-            <label for="phone1Input">Telefon Hattı 1</label>
-            <input type="text" id="phone1Input" required>
-          </div>
-          <div class="form-group">
-            <label for="phone2Input">Telefon Hattı 2</label>
-            <input type="text" id="phone2Input" required>
-          </div>
-          <div class="form-group">
-            <label for="wa1Input">WhatsApp 1 (905...)</label>
-            <input type="text" id="wa1Input" required>
-          </div>
-          <div class="form-group">
-            <label for="wa2Input">WhatsApp 2 (905...)</label>
-            <input type="text" id="wa2Input" required>
-          </div>
-          <div class="full-span">
-            <button type="submit" class="btn btn-primary">Hatları Kaydet</button>
-          </div>
-        </form>
-      </section>
-
-      <section class="admin-section">
-        <h4>Yeni Ürün / Resim Ekle</h4>
-        <form id="uploadForm">
-          <div class="form-group">
-            <label for="prodName">Ürün Adı</label>
-            <input type="text" id="prodName" required placeholder="Örn: 60x120 Calacatta Porselen">
-          </div>
-          <div class="admin-grid">
-            <div class="form-group">
-              <label for="prodCategory">Kategori</label>
-              <select id="prodCategory">
-                <option value="Seramik">Seramik (Sadece 60x120)</option>
-                <option value="Su Tesisatı">Su Tesisatı</option>
-                <option value="Hırdavat">Hırdavat</option>
-              </select>
-            </div>
-            <div class="form-group">
-              <label for="prodPrice">Fiyat (TL)</label>
-              <input type="number" id="prodPrice" required min="1" value="650">
-            </div>
-          </div>
-          <div class="form-group">
-            <label for="prodUnit">Birim</label>
-            <select id="prodUnit">
-              <option value="m²">m²</option>
-              <option value="Adet">Adet</option>
-              <option value="Kutu">Kutu</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label for="prodImage">Ürün Fotoğrafı Seç</label>
-            <input type="file" id="prodImage" accept="image/*" required>
-          </div>
-          <button type="submit" class="btn btn-primary full-btn">Ürünü Siteye Ekle</button>
-        </form>
-      </section>
-
-      <section class="admin-section admin-footer-actions">
-        <button type="button" class="btn btn-outline" onclick="resetStoreDefaults()">Varsayılanlara Dön</button>
-        <button type="button" class="btn btn-danger" onclick="lockAdmin()">Çıkış Yap</button>
-      </section>
-    </div>
-  </div>
-
-  <footer>
-    <p>&copy; 2026 <strong>ECD Seramik</strong>. Tüm hakları saklıdır.</p>
-  </footer>
+  </aside>
 
   <script>
-    const ADMIN_PASS = "456";
-    const STORAGE_KEYS = {
-      products: "ecd_products_v1",
-      contacts: "ecd_contacts_v1"
-    };
-
-    const DEFAULT_PRODUCTS = [
-      { id: 1, name: "60x120 cm Beyaz Mermer Porselen Seramik", category: "Seramik", price: 650, unit: "m²", image: "1000036731.jpg" },
-      { id: 2, name: "60x120 cm Gri Damarlı Mermer Seramik", category: "Seramik", price: 650, unit: "m²", image: "1000036722.jpg" },
-      { id: 3, name: "60x120 cm Gold-Siyah Damarlı Seramik", category: "Seramik", price: 650, unit: "m²", image: "1000036724.jpg" },
-      { id: 4, name: "60x120 cm Açık Gri Mermer Seramik", category: "Seramik", price: 650, unit: "m²", image: "1000036726.jpg" },
-      { id: 5, name: "PPRC Su Tesisat Borusu (20 mm)", category: "Su Tesisatı", price: 120, unit: "Adet", image: "https://via.placeholder.com/400x300?text=PPRC+Boru" },
-      { id: 6, name: "Pirinç Küresel Su Vanası", category: "Su Tesisatı", price: 185, unit: "Adet", image: "https://via.placeholder.com/400x300?text=Su+Vanasi" },
-      { id: 7, name: "Şeffaf Silikon (280 ml)", category: "Hırdavat", price: 95, unit: "Adet", image: "https://via.placeholder.com/400x300?text=Seffaf+Silikon" },
-      { id: 8, name: "Beyaz Banyo Silikonu", category: "Hırdavat", price: 110, unit: "Adet", image: "https://via.placeholder.com/400x300?text=Beyaz+Silikon" },
-      { id: 9, name: "Metal Silikon Tabancası", category: "Hırdavat", price: 160, unit: "Adet", image: "https://via.placeholder.com/400x300?text=Silikon+Tabancasi" },
-      { id: 10, name: "Akrilik Mastik", category: "Hırdavat", price: 85, unit: "Adet", image: "https://via.placeholder.com/400x300?text=Akrilik+Mastik" },
-      { id: 11, name: "Derz Dolgu (5 kg)", category: "Hırdavat", price: 210, unit: "Adet", image: "https://via.placeholder.com/400x300?text=Derz+Dolgu" }
+    const PRODUCTS = [
+      { id: 1, name: "60x120 cm Beyaz Mermer Görünümlü Seramik", cat: "seramik", unit: "m²", price: 650 },
+      { id: 2, name: "60x120 cm Gri Damarlı Porselen Seramik", cat: "seramik", unit: "m²", price: 650 },
+      { id: 3, name: "Monoblok Çelik Kapı — Antrasit Seri", cat: "kapi", unit: "adet", price: 18500 },
+      { id: 4, name: "Çift Kanat Daire Giriş Çelik Kapısı", cat: "kapi", unit: "adet", price: 24900 },
+      { id: 5, name: "PPRC Temiz Su Boru ve Ek Parça Seti", cat: "tesisat", unit: "set", price: 1200 },
+      { id: 6, name: "Ankastre Batarya & Vana Grubu", cat: "tesisat", unit: "adet", price: 2150 },
+      { id: 7, name: "Profesyonel Hırdavat & Dübel Sarf Paketi", cat: "hirdavat", unit: "kutu", price: 890 },
+      { id: 8, name: "Seramik Tesviye Klipsi & Takoz Seti", cat: "hirdavat", unit: "paket", price: 420 }
     ];
 
-    const DEFAULT_CONTACTS = {
-      phone1: "0543 463 51 08",
-      phone2: "0544 802 55 54",
-      wa1: "905434635108",
-      wa2: "905448025554"
+    const CAT_LABELS = {
+      seramik: "60x120 Seramik",
+      kapi: "Çelik Kapı",
+      tesisat: "Su Tesisatı",
+      hirdavat: "Hırdavat"
     };
 
-    function loadProducts() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEYS.products);
-        const parsed = raw ? JSON.parse(raw) : null;
-        return Array.isArray(parsed) && parsed.length ? parsed : [...DEFAULT_PRODUCTS];
-      } catch {
-        return [...DEFAULT_PRODUCTS];
-      }
-    }
+    let activeCat = "all";
+    const cart = new Map();
 
-    function loadContacts() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEYS.contacts);
-        return raw ? { ...DEFAULT_CONTACTS, ...JSON.parse(raw) } : { ...DEFAULT_CONTACTS };
-      } catch {
-        return { ...DEFAULT_CONTACTS };
-      }
-    }
-
-    let products = loadProducts();
-    let contacts = loadContacts();
-    let cart = [];
-    let currentCategory = "Tümü";
-    let adminUnlocked = false;
-    const SHIPPING_FEE = 150;
-    const FREE_SHIPPING_LIMIT = 5000;
-
-    function digitsOnly(val) {
-      return String(val || "").replace(/\D+/g, "");
-    }
-
-    function applyContactsUI() {
-      const p1 = digitsOnly(contacts.phone1);
-      const p2 = digitsOnly(contacts.phone2);
-      const w1 = digitsOnly(contacts.wa1);
-      const w2 = digitsOnly(contacts.wa2);
-
-      const phone1El = document.getElementById("phone1Link");
-      const phone2El = document.getElementById("phone2Link");
-      const wa1El = document.getElementById("wa1Link");
-      const wa2El = document.getElementById("wa2Link");
-
-      phone1El.href = `tel:+${p1}`;
-      phone1El.textContent = `Hat 1: ${contacts.phone1}`;
-      phone2El.href = `tel:+${p2}`;
-      phone2El.textContent = `Hat 2: ${contacts.phone2}`;
-      wa1El.href = `https://wa.me/${w1}`;
-      wa2El.href = `https://wa.me/${w2}`;
-
-      document.getElementById("phone1Input").value = contacts.phone1;
-      document.getElementById("phone2Input").value = contacts.phone2;
-      document.getElementById("wa1Input").value = contacts.wa1;
-      document.getElementById("wa2Input").value = contacts.wa2;
-    }
+    const grid = document.getElementById("productGrid");
+    const cartDrawer = document.getElementById("cartDrawer");
+    const cartItemsEl = document.getElementById("cartItems");
+    const cartCountEl = document.getElementById("cartCount");
+    const cartTotalEl = document.getElementById("cartTotal");
 
     function renderProducts() {
-      const grid = document.getElementById("productsGrid");
-      const query = document.getElementById("searchInput").value.trim().toLowerCase();
-      grid.innerHTML = "";
+      const list = activeCat === "all"
+        ? PRODUCTS
+        : PRODUCTS.filter((p) => p.cat === activeCat);
 
-      const filtered = products.filter((p) => {
-        const matchCat = currentCategory === "Tümü" || p.category === currentCategory;
-        const matchSearch = p.name.toLowerCase().includes(query) || p.category.toLowerCase().includes(query);
-        return matchCat && matchSearch;
-      });
-
-      filtered.forEach((p) => {
-        const card = document.createElement("div");
-        card.className = "product-card";
-        card.innerHTML = `
-          <img src="${p.image}" alt="${p.name}" class="product-img" onerror="this.src='https://via.placeholder.com/400x300?text=ECD+Seramik'">
-          <div class="product-body">
-            <div class="product-cat">${p.category}</div>
-            <div class="product-title">${p.name}</div>
-            <div class="product-price">${p.price} TL <span>/ ${p.unit}</span></div>
-            <button type="button" class="btn btn-primary full-btn" onclick="addToCart(${p.id})">Sepete Ekle</button>
-          </div>
-        `;
-        grid.appendChild(card);
-      });
+      grid.innerHTML = list.map((p) => `
+        <article class="card">
+          <div class="card-thumb">ECD Seramik</div>
+          <span class="tag">${CAT_LABELS[p.cat]}</span>
+          <h3>${p.name}</h3>
+          <p class="price">${p.price.toLocaleString("tr-TR")} TL / ${p.unit}</p>
+          <p class="shipping-line">Kargo ücreti alıcıya aittir.</p>
+          <button class="add-btn" type="button" data-id="${p.id}">Sepete Ekle</button>
+        </article>
+      `).join("");
     }
 
-    function filterCategory(cat, btn) {
-      currentCategory = cat;
-      document.querySelectorAll(".cat-btn").forEach((b) => b.classList.remove("active"));
-      btn.classList.add("active");
+    function renderCart() {
+      let count = 0;
+      let total = 0;
+      const rows = [];
+
+      for (const [id, qty] of cart.entries()) {
+        const p = PRODUCTS.find((x) => x.id === id);
+        if (!p) continue;
+        count += qty;
+        total += p.price * qty;
+        rows.push(`<li><span>${p.name} × ${qty}</span><strong>${(p.price * qty).toLocaleString("tr-TR")} TL</strong></li>`);
+      }
+
+      cartCountEl.textContent = count;
+      cartTotalEl.textContent = `${total.toLocaleString("tr-TR")} TL`;
+      cartItemsEl.innerHTML = rows.length ? rows.join("") : `<li class="empty">Sepet boş.</li>`;
+    }
+
+    document.getElementById("categoryBar").addEventListener("click", (e) => {
+      const btn = e.target.closest(".cat-btn");
+      if (!btn) return;
+      activeCat = btn.dataset.cat;
+      document.querySelectorAll(".cat-btn").forEach((b) => b.classList.toggle("active", b === btn));
       renderProducts();
-    }
-
-    document.getElementById("searchInput").addEventListener("input", renderProducts);
-
-    function addToCart(id) {
-      const existing = cart.find((item) => item.id === id);
-      if (existing) {
-        existing.qty++;
-      } else {
-        const prod = products.find((p) => p.id === id);
-        if (!prod) return;
-        cart.push({ ...prod, qty: 1 });
-      }
-      updateCartUI();
-    }
-
-    function changeQty(id, delta) {
-      const item = cart.find((i) => i.id === id);
-      if (!item) return;
-      item.qty += delta;
-      if (item.qty <= 0) {
-        cart = cart.filter((i) => i.id !== id);
-      }
-      updateCartUI();
-    }
-
-    function updateCartUI() {
-      const count = cart.reduce((sum, i) => sum + i.qty, 0);
-      document.getElementById("cartCount").textContent = count;
-
-      const container = document.getElementById("cartItems");
-      container.innerHTML = "";
-
-      if (cart.length === 0) {
-        container.innerHTML = "<p class='empty-cart'>Sepetiniz şu an boş.</p>";
-      } else {
-        cart.forEach((item) => {
-          const row = document.createElement("div");
-          row.className = "cart-item";
-          row.innerHTML = `
-            <img src="${item.image}" alt="${item.name}" onerror="this.src='https://via.placeholder.com/100?text=ECD'">
-            <div class="cart-item-info">
-              <div class="cart-item-title">${item.name}</div>
-              <div class="cart-item-price">${item.price * item.qty} TL (${item.qty} ${item.unit})</div>
-            </div>
-            <div class="qty-controls">
-              <button type="button" class="qty-btn" onclick="changeQty(${item.id}, -1)">-</button>
-              <span>${item.qty}</span>
-              <button type="button" class="qty-btn" onclick="changeQty(${item.id}, 1)">+</button>
-            </div>
-          `;
-          container.appendChild(row);
-        });
-      }
-
-      const subTotal = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
-      const shipping = subTotal === 0 ? 0 : (subTotal >= FREE_SHIPPING_LIMIT ? 0 : SHIPPING_FEE);
-      const grandTotal = subTotal + shipping;
-
-      document.getElementById("subTotal").textContent = `${subTotal} TL`;
-      document.getElementById("shippingCost").textContent = shipping === 0 && subTotal > 0 ? "Ücretsiz" : `${shipping} TL`;
-      document.getElementById("grandTotal").textContent = `${grandTotal} TL`;
-    }
-
-    function orderViaWhatsApp() {
-      if (cart.length === 0) return alert("Sepetiniz boş!");
-      let text = "Merhaba ECD Seramik, sipariş vermek istiyorum:%0A%0A";
-      cart.forEach((i) => {
-        text += `- ${i.name}: ${i.qty} ${i.unit} (${i.price * i.qty} TL)%0A`;
-      });
-      const total = document.getElementById("grandTotal").textContent;
-      text += `%0AToplam: ${total}`;
-      const waTarget = digitsOnly(contacts.wa1) || DEFAULT_CONTACTS.wa1;
-      window.open(`https://wa.me/${waTarget}?text=${text}`, "_blank");
-    }
-
-    function openCartModal() { document.getElementById("cartModal").classList.add("open"); }
-    function closeModal(id) {
-      const overlay = document.getElementById(id);
-      if (!overlay || !overlay.classList.contains("open")) return;
-      overlay.classList.add("closing");
-      setTimeout(() => {
-        overlay.classList.remove("closing", "open");
-      }, 170);
-    }
-
-    function openAdminGate() {
-      if (adminUnlocked) {
-        document.getElementById("adminPanelModal").classList.add("open");
-        return;
-      }
-      document.getElementById("adminAuthError").textContent = "";
-      document.getElementById("adminPassInput").value = "";
-      document.getElementById("adminAuthModal").classList.add("open");
-    }
-
-    function lockAdmin() {
-      adminUnlocked = false;
-      closeModal("adminPanelModal");
-    }
-
-    document.getElementById("adminAuthForm").addEventListener("submit", function (e) {
-      e.preventDefault();
-      const input = document.getElementById("adminPassInput").value.trim();
-      if (input !== ADMIN_PASS) {
-        document.getElementById("adminAuthError").textContent = "Şifre hatalı.";
-        return;
-      }
-      adminUnlocked = true;
-      closeModal("adminAuthModal");
-      document.getElementById("adminPanelModal").classList.add("open");
     });
 
-    document.getElementById("contactForm").addEventListener("submit", function (e) {
-      e.preventDefault();
-      contacts = {
-        phone1: document.getElementById("phone1Input").value.trim(),
-        phone2: document.getElementById("phone2Input").value.trim(),
-        wa1: digitsOnly(document.getElementById("wa1Input").value),
-        wa2: digitsOnly(document.getElementById("wa2Input").value)
-      };
-      localStorage.setItem(STORAGE_KEYS.contacts, JSON.stringify(contacts));
-      applyContactsUI();
-      alert("Hatlar güncellendi.");
+    grid.addEventListener("click", (e) => {
+      const btn = e.target.closest(".add-btn");
+      if (!btn) return;
+      const id = Number(btn.dataset.id);
+      cart.set(id, (cart.get(id) || 0) + 1);
+      renderCart();
     });
 
-    document.getElementById("uploadForm").addEventListener("submit", function (e) {
-      e.preventDefault();
-      const name = document.getElementById("prodName").value.trim();
-      const category = document.getElementById("prodCategory").value;
-      const price = Number(document.getElementById("prodPrice").value);
-      const unit = document.getElementById("prodUnit").value;
-      const file = document.getElementById("prodImage").files[0];
-      if (!file) return;
-
-      const reader = new FileReader();
-      reader.onload = function (event) {
-        products.unshift({
-          id: Date.now(),
-          name,
-          category,
-          price,
-          unit,
-          image: event.target.result
-        });
-        try {
-          localStorage.setItem(STORAGE_KEYS.products, JSON.stringify(products));
-        } catch {
-          alert("Görsel tarayıcı kotasını aştı; ürün bu oturumda eklendi.");
-        }
-        renderProducts();
-        e.target.reset();
-        alert("Ürün eklendi.");
-      };
-      reader.readAsDataURL(file);
+    document.getElementById("openCartBtn").addEventListener("click", () => {
+      cartDrawer.classList.add("open");
+      cartDrawer.setAttribute("aria-hidden", "false");
     });
 
-    function resetStoreDefaults() {
-      if (!confirm("Ürünleri ve hatları varsayılana döndürmek istiyor musun?")) return;
-      products = [...DEFAULT_PRODUCTS];
-      contacts = { ...DEFAULT_CONTACTS };
-      localStorage.removeItem(STORAGE_KEYS.products);
-      localStorage.removeItem(STORAGE_KEYS.contacts);
-      applyContactsUI();
-      renderProducts();
-    }
+    document.getElementById("closeCartBtn").addEventListener("click", () => {
+      cartDrawer.classList.remove("open");
+      cartDrawer.setAttribute("aria-hidden", "true");
+    });
 
-    applyContactsUI();
     renderProducts();
-    updateCartUI();
+    renderCart();
   </script>
 </body>
 </html>
